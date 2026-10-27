@@ -1,0 +1,175 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    My cars
+{% endblock %}
+
+{% block main %}
+            <form action="/mycars" method="post" enctype="multipart/form-data">
+                <div class="container my-5" id="navcontainer">
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-adds-tab" data-bs-toggle="tab" data-bs-target="#nav-adds" type="button" role="tab" aria-controls="nav-adds" aria-selected="true">My Adds</button>
+                            <button class="nav-link" id="nav-sell-tab" data-bs-toggle="tab" data-bs-target="#nav-sell" type="button" role="tab" aria-controls="nav-sell" aria-selected="false">Sell</button>
+                        </div>
+                    </nav>
+
+                    <div class="tab-content" id="nav-tabContent">
+
+                        <!-- My Adds tab -->
+                        <div class="tab-pane fade show active" id="nav-adds" role="tabpanel" aria-labelledby="nav-adds-tab">
+
+                            <!-- Card definition -->
+                            {% for row in usercars %}
+                                <div class="card mb-3" style="max-width: 750px;">
+                                    <div class="row no-gutters">
+                                        <div class="col-md-4">
+                                            <img src="{{ row.relative_path }}" class="card-img" alt="...">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title"><b>Title: </b>{{ row.title }}</h5>
+                                                <p class="card-text"><b>Description: </b>{{ row.description }}</p>
+                                                <p class="card-text"><b>Milage: </b>{{ row.milage }}</p>
+                                                <p class="card-text"><b>Price: </b>{{ row.price | usd }}</p>
+                                                <input class="btn btn-dark" type="button" value="Open Add" onclick="window.open('/add={{ row.id }}')" />
+                                                <a href="/delete/{{ row.id }}" type="button" class="btn btn-danger" name="delete">Delete Add</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+
+
+
+                        <!-- Sell tab -->
+                        <div class="tab-pane fade" id="nav-sell" role="tabpanel" aria-labelledby="nav-sell-tab">
+                            <!-- Title of the add -->
+                            <div class="form-group p-3">
+                                <label for="title">Title</label>
+                                <input type="text" class="form-control" id="title" placeholder="Add title" name="title">
+                            </div>
+
+                            <!-- Provide description -->
+                            <div class="form-group p-3">
+                                <label for="description">Description</label>
+                                <textarea class="form-control" id="description" rows="3" placeholder="Add description" name="description"></textarea>
+                            </div>
+
+                            <!-- License plate -->
+                            <div class="form-group p-3">
+                                <label for="licenseplate">License plate</label>
+                                <input type="text" class="form-control" id="licenseplate" placeholder="Ex: ABC1D23" name="licenseplate">
+                            </div>
+
+                            <!-- Milage -->
+                            <div class="form-group p-3">
+                                <label for="milage">Milage</label>
+                                <input type="number" class="form-control" id="milage" placeholder="Ex: 10000" name="milage">
+                            </div>
+
+                            <!-- Select brand -->
+                            <div class="form-group p-3">
+                                <label for="brand">Brand</label>
+                                <select class="form-control" id="brand" name="brand" title="Select your car brand">
+                                    {% for row in carbrands %}
+                                        <option value="{{ row.id }}">{{ row.make }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Select model -->
+                            <div class="form-group p-3">
+                                <label for="model">Model</label>
+                                <select class="form-control" id="model" name="model" title="Select your car model"></select>
+                            </div>
+
+                            <!-- Select year -->
+                            <div class="form-group p-3">
+                                <label for="year">Year</label>
+                                <select class="form-control" id="year" name="year">
+                                    <option selected>Select your car year</option>
+                                    <option>2021</option>
+                                    <option>2022</option>
+                                    <option>2023</option>
+                                </select>
+                            </div>
+
+                            <!-- Car color -->
+                            <div class="form-group p-3">
+                                <label for="color">Color</label>
+                                <select class="form-control" id="color" name="color">
+                                    <option selected>Select your car color</option>
+                                    <option>Black</option>
+                                    <option>White</option>
+                                    <option>Silver</option>
+                                    <option>Red</option>
+                                    <option>Grey</option>
+                                    <option>Blue</option>
+                                    <option>Yellow</option>
+                                    <option>Green</option>
+                                    <option>Orange</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="form-group p-3">
+                                <label for="price">Price $</label>
+                                <input type="text" class="form-control" id="price" placeholder="Ex: 10000" name="price">
+                            </div>
+
+                            <!-- Upload picture -->
+                            <div class="form-group p-3">
+                                <div class="custom-file">
+                                    <input type="file" oninput="filesize(this);" class="custom-file-input" id="image" name="image">
+                                    <label class="custom-file-input" for="image">Upload a picture</label>
+                                </div>
+                            </div>
+
+                            <!-- Submit button -->
+                            <button class="btn btn-dark" type="submit">Register car</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- https://tutorial101.blogspot.com/2020/12/dependent-dropdown-with-search-box_25.html -->
+            <script>
+                $(document).ready(function () {
+                    $("#brand").selectpicker();
+
+                    $("#model").selectpicker();
+
+                    function load_data(type, category_id) {
+                        $.ajax({
+                            url: "/carmodel",
+                            method: "POST",
+                            data: { type: type, category_id: category_id },
+                            dataType: "json",
+                            success: function (data) { //alert(category_id)
+                                var html = "";
+                                for (var count = 0; count < data.length; count++) {
+                                    html += '<option value="' + data[count].id + '">' + data[count].name + "</option>";
+                                }
+                                if (type == "carModeldata") {
+                                    $("#model").html(html);
+                                    $("#model").selectpicker("refresh");
+                                } else {
+                                    $("#brand").html(html);
+                                    $("#brand").selectpicker("refresh");
+                                }
+                            },
+                        });
+                    }
+
+                    $(document).on("change", "#brand", function () {
+                        var category_id = $("#brand").val();
+                        load_data("carModeldata", category_id);
+                    });
+                });
+            </script>
+
+{% endblock %}

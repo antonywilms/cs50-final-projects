@@ -1,0 +1,24 @@
+{% extends "chat/layout.html" %}
+{% load static %}
+
+{% block body %}
+<div class="container">
+  <h2 class="mb-4">Chat History</h2>
+  <ul class="list-group">
+    {% for entry in chat_history %}
+    <li class="list-group-item">
+        <div class="row">
+            <div class="col-md-6">
+                <a href="{% url 'conversation_history' entry.id %}">
+                    <h5>Main query: {{ entry.title }}</h5>
+                </a>
+                <p>Personality: {{ entry.personality }}</p>
+                <p>AI Expert name: {{ entry.name }}</p>
+                <p>Time: {{ entry.timestamp }}</p>
+            </div>
+        </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

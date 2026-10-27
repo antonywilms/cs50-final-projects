@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Marketplace
+{% endblock %}
+
+{% block main %}
+
+    <!-- Search bar on top of the page -->
+
+        <div class="container my-5" id="navcontainer">
+            <nav>
+                <h3>Search by:</h3>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-adds-tab" data-bs-toggle="tab" data-bs-target="#nav-searchbrand" type="button" role="tab" aria-controls="nav-searchbrand" aria-selected="true">Brand</button>
+                    <button class="nav-link" id="nav-sell-tab" data-bs-toggle="tab" data-bs-target="#nav-searchmodel" type="button" role="tab" aria-controls="nav-searchmodel" aria-selected="false">Model</button>
+                </div>
+            </nav>
+
+            <div class="tab-content" id="nav-tabContent">
+
+                <!-- Search brand tab -->
+                    <div class="tab-pane fade show active" id="nav-searchbrand" role="tabpanel" aria-labelledby="nav-searchbrand-tab">
+                        <form action="/" method="post">
+
+                            <!-- Select brand -->
+                            <div class="form-group p-3">
+                                <label for="brand">Brand</label>
+                                <select class="form-control" id="brand" name="brand" title="Select your car brand">
+                                    <option selected>Select the car brand</option>
+                                    {% for row in brands %}
+                                        <option>{{ row.brand }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Submit button -->
+                            <button class="btn btn-dark" name="brand" type="submit">Search</button>
+                        </form>
+                    </div>
+
+
+                <!-- Search model tab -->
+                    <div class="tab-pane fade" id="nav-searchmodel" role="tabpanel" aria-labelledby="nav-searchmodel-tab">
+                        <form action="/" method="post">
+                            <!-- Select brand -->
+                            <div class="form-group p-3">
+                                <label for="model">Model</label>
+                                <select class="form-control" id="model" name="model" title="Select your car model">
+                                    <option selected>Select the car model</option>
+                                    {% for row in models %}
+                                        <option>{{ row.model }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Submit button -->
+                            <button class="btn btn-dark" name="model" type="submit">Search</button>
+                        </form>
+                    </div>
+
+            </div>
+        </div>
+
+
+    <!-- Card definition -->
+    {% for row in cars %}
+        <div class="card mb-3 caradd" style="max-width: 750px;">
+            <div class="row no-gutters">
+                <div class="col-md-5">
+                    <img src="{{ row.relative_path }}" class="card-img" alt="add picture">
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body">
+                        <h5 class="card-title"><b>Title: </b>{{ row.title }}</h5>
+                        <p class="card-text"><b>Brand: </b>{{ row.brand }}</p>
+                        <p class="card-text"><b>Model: </b>{{ row.model }}</p>
+                        <p class="card-text"><b>Milage: </b>{{ row.milage }}</p>
+                        <p class="card-text"><b>Price: </b>{{ row.price | usd }}</p>
+                        <input class="btn btn-dark" type="button" value="Open Add" onclick="window.open('/add={{ row.id }}')">
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+
+{% endblock %}

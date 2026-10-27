@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <form action="/register" method="post">
+        <div class="card text-center mx-auto" style="width: 20rem;">
+            <div class="card-header">
+                Create account
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <b>Your name</b>
+                    <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="name" name="name" placeholder="Name" type="text">
+                </div>
+                <div class="mb-3">
+                    <b>Your username</b>
+                    <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="username" name="username" placeholder="Username" type="text">
+                </div>
+                <div class="mb-3">
+                    <b>Phone number</b>
+                    <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="phone" name="phone" placeholder="Phone number" type="text">
+                </div>
+                <div class="mb-3">
+                    <b>Password</b>
+                    <input class="form-control mx-auto w-auto" id="password" name="password" placeholder="Password" type="password">
+                </div>
+                <div class="mb-3">
+                    <b>Confirm password</b>
+                    <input class="form-control mx-auto w-auto" id="confirmation" name="confirmation" placeholder="Confirm Password" type="password">
+                </div>
+                <button class="btn btn-dark" type="submit">Register</button>
+            </div>
+            <div class="card-footer text-muted">
+              Already have an account? <a href="/login">Login here</a>
+            </div>
+        </div>
+
+
+    </form>
+{% endblock %}

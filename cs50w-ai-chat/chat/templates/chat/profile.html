@@ -1,0 +1,49 @@
+{% extends "chat/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div class='containter col-md-8 mx-auto'>
+        <div class="row no-gutters p-3">
+            {% load crispy_forms_tags %}
+            <form id="profile_form" method="post" action="{% url 'profile' %}">
+                {% csrf_token %}
+                <h2 class="mb-4">Profile</h2>
+                    {{ profileForm|crispy }}
+                <!-- button -->
+                <div class="gap-3 d-md-flex justify-content-md-end text-center">
+                    <a href="{% url 'account_change_password' %}" class="btn btn-warning">Change password</a>
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete profile</button>
+                    <button type="submit" class="btn btn-primary">Update profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal of the Deletion Confirmation -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">Confirm</h5>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this User?</p>
+                    <p style="color:red;">You will lose all your chats and information!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form action="{% url 'delete_user' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="submit" value="Sim" class="btn btn-danger">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+{% endblock %}
+
+{% block script %}
+    
+{% endblock %}

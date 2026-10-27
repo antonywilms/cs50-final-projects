@@ -1,0 +1,47 @@
+{% extends "chat/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div class="container-fluid h-100">
+        <div class="row no-gutters h-100">
+            <div id='left_div' class="col-lg-6 col-md-6 col-sm-12 p-3">
+                <h2>Personality Selection</h2>
+                <!-- Display the personality selection form -->
+                {% load crispy_forms_tags %}
+                <div id='form-div' class='mx-auto'>
+                    <form id="chat_form" method="post" action="{% url 'chat_page' %}">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        {{ chat_form|crispy }}
+                        <button id="select_personality_button" type="submit" class="btn btn-danger rounded-pill px-4 py-2 me-4">Select Personality</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="right_div" class="col-lg-6 col-md-6 col-sm-12 p-3 d-flex flex-column">
+                <h2>AI Expert Answers</h2>
+                <div id="chat-answers">
+                    <!-- ChatGPT Answers -->
+                </div>
+
+                <form id='replies-form' action="" method="POST" class="custom-form mt-auto mx-auto">
+                    {% csrf_token %}
+                    <div id="replies" class='input-group mb-3'>
+                        <textarea class="form-control custom-input" rows="1" id="send-textarea" id="send-textarea" placeholder="Send a message" readonly></textarea>
+                        <button class="btn btn-outline-secondary" type="submit" id="button-addon2" style="color: red; background-color: black;">
+                            Send
+                        </button>
+                    </div> 
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <span id="bot-name"></span>
+
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'chat/chat_page.js' %}"></script>
+{% endblock %}

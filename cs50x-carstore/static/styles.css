@@ -1,0 +1,48 @@
+/* Size for brand */
+nav .navbar-brand
+{
+    font-size: xx-large;
+}
+
+/* Colors for brand */
+nav .navbar-brand .red
+{
+    color: #ea433b;
+}
+
+#navcontainer {
+    text-align: left;
+    width: 50rem;
+}
+
+.nav-tabs .nav-item .nav-link {
+    background-color: #0080FF;
+    color: #FFF;
+}
+
+.nav-tabs .nav-item .nav-link.active {
+    color: #0080FF;
+}
+
+.tab-content {
+    border: 1px solid #dee2e6;
+    border-top: transparent;
+    padding: 15px;
+}
+
+#nav-sell {
+    background-color: #FFF;
+    color: #000;
+    min-height: 200px;
+    height: auto;
+    font-weight: bold;
+}
+
+.caradd {
+    text-align: left;
+    margin: auto;
+}
+
+.btn-default {
+    display: none;
+}

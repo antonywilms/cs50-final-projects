@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Search car brand
+{% endblock %}
+
+{% block main %}
+
+    <!-- Card definition -->
+    {% for row in searchbrand %}
+    <div class="card mb-3 caradd" style="max-width: 750px;">
+        <div class="row no-gutters">
+            <div class="col-md-5">
+                <img src="{{ row.relative_path }}" class="card-img" alt="add picture">
+            </div>
+            <div class="col-md-7">
+                <div class="card-body">
+                    <h5 class="card-title"><b>Title: </b>{{ row.title }}</h5>
+                    <p class="card-text"><b>Brand: </b>{{ row.brand }}</p>
+                    <p class="card-text"><b>Model: </b>{{ row.model }}</p>
+                    <p class="card-text"><b>Milage: </b>{{ row.milage }}</p>
+                    <p class="card-text"><b>Price: </b>{{ row.price | usd }}</p>
+                    <input class="btn btn-dark" type="button" value="Open Add" onclick="window.open('/add={{ row.id }}')">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+
+{% endblock %}

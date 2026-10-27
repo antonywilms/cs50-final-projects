@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add
+{% endblock %}
+
+{% block main %}
+
+<!-- Card definition -->
+{% for row in car_add %}
+    <div class="card mb-3 mx-auto caradd" style="max-width: 1500px;">
+        <div class="row no-gutters">
+            <div class="col-md-6">
+                <img src="static/img/carpicss/carpic.jpg" class="card-img" alt="add picture">
+            </div>
+            <div class="col-md-6">
+                <div class="card-body">
+                    <h5 class="card-title"><b>Title: </b>{{ row.title }}</h5>
+                    <p class="card-text"><b>Description: </b>{{ row.description }}</p>
+                    <p class="card-text"><b>License Plate: </b>{{ row.license_plate }}</p>
+                    <p class="card-text"><b>Milage: </b>{{ row.milage }}</p>
+                    <p class="card-text"><b>Brand: </b>{{ row.brand }}</p>
+                    <p class="card-text"><b>Model: </b>{{ row.model }}</p>
+                    <p class="card-text"><b>Year: </b>{{ row.year }}</p>
+                    <p class="card-text"><b>Color: </b>{{ row.color }}</p>
+                    <p class="card-text"><b>Price: </b>{{ row.price | usd }}</p>
+                    <p class="card-text"><b>Posted on date: </b>{{ row.date }}</p>
+
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#contact_information">
+                        Seller contact information
+                    </button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="contact_information" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Seller: {{ user_info.name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Contact information: {{ user_info.phone }}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endfor %}
+
+
+{% endblock %}

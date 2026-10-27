@@ -1,0 +1,29 @@
+{% extends "chat/layout.html" %}
+{% load static %}
+
+{% block body %}
+  <div class="container">
+    <h2 class="mb-4">Conversation History</h2>
+    <ul class="list-group">
+        {% for message in conversation %}
+            {% if forloop.counter0|divisibleby:2 %}
+                <li class="list-group-item">
+                    <div class="row">
+                        <div class="col mx-auto">
+                            <p><strong>User:</strong> {{ message }}</p>
+                        </div>
+                    </div>
+                </li>
+            {% else %}
+                <li class="list-group-item">
+                    <div class="row">
+                        <div class="col mx-auto">
+                            <p><strong>Assistant:</strong> {{ message }}</p>
+                        </div>
+                    </div>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+  </div>
+{% endblock %}
